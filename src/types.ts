@@ -1,12 +1,12 @@
 export interface SpeakerBracket {
-	minScore: number;
-	maxScore: number;
-	description: string;
+  minScore: number;
+  maxScore: number;
+  description: string;
 }
 
 export interface JudgeBracket {
-	score: number;
-	description: string;
+  score: number;
+  description: string;
 }
 
 export type Bracket = SpeakerBracket | JudgeBracket;
