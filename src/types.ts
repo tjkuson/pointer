@@ -12,9 +12,3 @@ export interface JudgeBracket {
 export type Bracket = SpeakerBracket | JudgeBracket;
 
 export type ScaleType = "speaker" | "chair" | "panellist";
-
-export interface ScaleData {
-	speaker: SpeakerBracket[];
-	chair: JudgeBracket[];
-	panellist: JudgeBracket[];
-}
