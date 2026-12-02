@@ -1,6 +1,6 @@
 import type { JudgeBracket } from "../types";
 
-export const chairScale: JudgeBracket[] = [
+export const chairScale: readonly JudgeBracket[] = [
 	{
 		score: 10,
 		description:

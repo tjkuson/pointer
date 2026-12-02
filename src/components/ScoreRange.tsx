@@ -1,24 +1,19 @@
-import type React from "react";
-import type { SpeakerBracket } from "../types";
+import { scoresIn } from "../brackets";
+import type { Bracket } from "../types";
 
 interface ScoreRangeProps {
-	bracket: SpeakerBracket;
-	exactScore: number | null;
+	bracket: Bracket;
+	selected: number;
 }
 
-const ScoreRange: React.FC<ScoreRangeProps> = ({ bracket, exactScore }) => {
-	const scores = Array.from(
-		{ length: bracket.maxScore - bracket.minScore + 1 },
-		(_, i) => bracket.minScore + i,
-	);
-
+export default function ScoreRange({ bracket, selected }: ScoreRangeProps) {
 	return (
 		<div className="score-range">
-			{scores.map((score) => (
+			{scoresIn(bracket).map((score) => (
 				<span
 					key={score}
 					className={
-						score === exactScore ? "selected-score" : "neighbouring-score"
+						score === selected ? "selected-score" : "neighbouring-score"
 					}
 				>
 					{score}
@@ -26,6 +21,4 @@ const ScoreRange: React.FC<ScoreRangeProps> = ({ bracket, exactScore }) => {
 			))}
 		</div>
 	);
-};
-
-export default ScoreRange;
+}

@@ -1,6 +1,4 @@
-import type React from "react";
-
-const Footer: React.FC = () => {
+export default function Footer() {
 	return (
 		<footer className="footer">
 			<p>
@@ -24,6 +22,4 @@ const Footer: React.FC = () => {
 			</p>
 		</footer>
 	);
-};
-
-export default Footer;
+}

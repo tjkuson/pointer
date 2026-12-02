@@ -1,29 +1,39 @@
-import type React from "react";
 import type { ScaleType } from "../types";
 
+const options: readonly { scale: ScaleType; label: string }[] = [
+	{ scale: "speaker", label: "Speaker" },
+	{ scale: "chair", label: "Chair" },
+	{ scale: "panellist", label: "Panellist and Trainee" },
+];
+
 interface ScaleSelectionProps {
-	selectedScale: ScaleType;
+	value: ScaleType;
 	onChange: (scale: ScaleType) => void;
 }
 
-const ScaleSelection: React.FC<ScaleSelectionProps> = ({
-	selectedScale,
+export default function ScaleSelection({
+	value,
 	onChange,
-}) => {
+}: ScaleSelectionProps) {
 	return (
 		<div className="scale-selection">
 			<label htmlFor="scale-select">Select scale: </label>
 			<select
 				id="scale-select"
-				value={selectedScale}
-				onChange={(e) => onChange(e.target.value as ScaleType)}
+				value={value}
+				onChange={(e) => {
+					const selected = options.find(
+						({ scale }) => scale === e.target.value,
+					);
+					if (selected) onChange(selected.scale);
+				}}
 			>
-				<option value="speaker">Speaker</option>
-				<option value="chair">Chair</option>
-				<option value="panellist">Panellist and Trainee</option>
+				{options.map(({ scale, label }) => (
+					<option key={scale} value={scale}>
+						{label}
+					</option>
+				))}
 			</select>
 		</div>
 	);
-};
-
-export default ScaleSelection;
+}

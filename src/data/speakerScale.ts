@@ -1,6 +1,6 @@
 import type { SpeakerBracket } from "../types";
 
-export const speakerScale: SpeakerBracket[] = [
+export const speakerScale: readonly SpeakerBracket[] = [
 	{
 		minScore: 95,
 		maxScore: 100,
