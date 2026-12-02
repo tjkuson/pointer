@@ -1,31 +1,35 @@
 {
-	"name": "pointer",
-	"private": true,
-	"version": "0.0.0",
-	"type": "module",
-	"scripts": {
-		"dev": "vite",
-		"build": "tsc -b && vite build",
-		"check": "biome check .",
-		"fix": "biome check --fix .",
-		"preview": "vite preview"
-	},
-	"repository": {
-		"type": "git",
-		"url": "https://github.com/tjkuson/pointer"
-	},
-	"author": "Tom Kuson <mail@tjkuson.me>",
-	"license": "MIT",
-	"dependencies": {
-		"react": "^19.3.1",
-		"react-dom": "^19.3.1"
-	},
-	"devDependencies": {
-		"@biomejs/biome": "1.9.4",
-		"@types/react": "^19.3.3",
-		"@types/react-dom": "^19.3.0",
-		"@vitejs/plugin-react": "^6.3.0",
-		"typescript": "~5.6.2",
-		"vite": "^8.4.1"
-	}
+  "name": "pointer",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "author": "Tom Kuson <mail@tjkuson.me>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tjkuson/pointer"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "typescript": "~5.6.2",
+    "vite": "^8.4.1"
+  }
 }
